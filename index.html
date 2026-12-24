@@ -6,6 +6,21 @@
 #games td span{display:block;color:#526c71;font-size:12px;font-weight:400}
 #games td,#games th{padding:10px 9px}
 #games td:last-child{background:#00785e09}
+.hedge-compare th[scope=row]{position:static;white-space:normal;max-width:none;background:inherit;color:inherit;letter-spacing:normal;text-transform:none;font-size:15px}
+.hedge-compare td,.hedge-compare th{vertical-align:top}
+.hedge-compare span{display:block;font-weight:400;font-size:12px;color:#465e62}
+.hedge-compare strong{font-size:15px}
+.hedge-compare td b{display:none}
+.hedge-compare td:nth-child(3){background:#00785e08}
+@media(max-width:920px){
+.hedge-compare table,.hedge-compare tbody{display:block}
+.hedge-compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.hedge-compare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:2px solid #c7d9d5}
+.hedge-compare th[scope=row]{grid-column:1/-1;font-size:16px;min-width:0}
+.hedge-compare th,.hedge-compare td{padding:10px 12px;text-align:left;white-space:normal}
+.hedge-compare td b{display:block;font-size:10px;color:#465e62;margin-bottom:2px}
+.hedge-compare td:nth-child(even){border-right:1px solid #dae1df}
+}
 @media(max-width:760px){
 #games table,#games tbody,#games tfoot{display:block}
 #games thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -198,41 +213,87 @@ table();change();window.addEventListener('resize',draw);
 </script>
 </section>
 
-<h2 id="compare">All strategies vs the original combined strategy</h2>
-<p>Compare each strategy’s ROI against the original under the same hedging policy. Gaps are percentage points (pp). Strategies can select different games. Within each row both versions use identical picks.</p>
-<div class="box"><table><thead><tr><th>Strategy</th><th>Games</th><th>Without arb</th><th>ROI</th><th>vs original</th><th>With arb</th><th>Arb ROI</th><th>vs original</th><th>Arb change</th><th>Hedges</th><th>Extra stake</th><th>Total with arb</th><th>Est. legs</th></tr></thead>
-<tbody><tr class="benchmark"><td>Original combined</td><td>14</td><td>+$249.57</td><td>+8.91%</td>
-<td>Benchmark</td><td>+$531.33</td><td>+14.21%</td><td>Benchmark</td>
-<td>+$281.76</td><td>2</td><td>$938.22</td><td>$3,738.22</td><td>4</td></tr><tr><td>Core moneyline</td><td>14</td><td>+$111.00</td><td>+7.93%</td>
-<td>-0.98 pp</td><td>+$392.76</td><td>+16.80%</td><td>+2.58 pp</td>
-<td>+$281.76</td><td>2</td><td>$938.22</td><td>$2,338.22</td><td>2</td></tr><tr><td>Core spread</td><td>14</td><td>+$138.57</td><td>+9.90%</td>
-<td>+0.98 pp</td><td>+$138.57</td><td>+9.90%</td><td>-4.32 pp</td>
-<td>+$0.00</td><td>0</td><td>$0.00</td><td>$1,400.00</td><td>2</td></tr><tr><td>Adaptive selector</td><td>92</td><td>−$85.00</td><td>-0.92%</td>
-<td>-9.84 pp</td><td>+$181.70</td><td>+1.80%</td><td>-12.41 pp</td>
-<td>+$266.70</td><td>2</td><td>$894.29</td><td>$10,094.29</td><td>36</td></tr><tr><td>Away 1.01 – 2.00</td><td>191</td><td>−$251.00</td><td>-1.31%</td>
-<td>-10.23 pp</td><td>−$440.14</td><td>-2.28%</td><td>-16.50 pp</td>
-<td>−$189.14</td><td>2</td><td>$189.14</td><td>$19,289.14</td><td>76</td></tr><tr><td>Away 2.00 – 3.50</td><td>159</td><td>+$1,117.00</td><td>+7.03%</td>
-<td>-1.89 pp</td><td>+$997.32</td><td>+6.23%</td><td>-7.99 pp</td>
-<td>−$119.68</td><td>1</td><td>$119.68</td><td>$16,019.68</td><td>79</td></tr><tr><td>Away 3.50 – 8.00</td><td>92</td><td>−$85.00</td><td>-0.92%</td>
-<td>-9.84 pp</td><td>+$181.70</td><td>+1.80%</td><td>-12.41 pp</td>
-<td>+$266.70</td><td>2</td><td>$894.29</td><td>$10,094.29</td><td>36</td></tr><tr><td>Away 3.50 – 100.00</td><td>101</td><td>−$985.00</td><td>-9.75%</td>
-<td>-18.67 pp</td><td>−$718.30</td><td>-6.53%</td><td>-20.75 pp</td>
-<td>+$266.70</td><td>2</td><td>$894.29</td><td>$10,994.29</td><td>40</td></tr><tr><td>Home 1.01 – 2.00</td><td>270</td><td>−$3,277.00</td><td>-12.14%</td>
-<td>-21.05 pp</td><td>−$3,277.00</td><td>-12.14%</td><td>-26.35 pp</td>
-<td>+$0.00</td><td>0</td><td>$0.00</td><td>$27,000.00</td><td>117</td></tr><tr><td>Home 2.00 – 3.50</td><td>127</td><td>−$3,485.00</td><td>-27.44%</td>
-<td>-36.35 pp</td><td>−$3,485.00</td><td>-27.44%</td><td>-41.65 pp</td>
-<td>+$0.00</td><td>0</td><td>$0.00</td><td>$12,700.00</td><td>54</td></tr><tr><td>Home 3.50 – 8.00</td><td>51</td><td>+$304.00</td><td>+5.96%</td>
-<td>-2.95 pp</td><td>+$304.00</td><td>+5.96%</td><td>-8.25 pp</td>
-<td>+$0.00</td><td>0</td><td>$0.00</td><td>$5,100.00</td><td>22</td></tr><tr><td>Home 3.50 – 100.00</td><td>54</td><td>+$4.00</td><td>+0.07%</td>
-<td>-8.84 pp</td><td>+$4.00</td><td>+0.07%</td><td>-14.14 pp</td>
-<td>+$0.00</td><td>0</td><td>$0.00</td><td>$5,400.00</td><td>24</td></tr><tr><td>Away 3.50+ · home back-to-back</td><td>14</td><td>+$88.00</td><td>+6.29%</td>
-<td>-2.63 pp</td><td>+$354.70</td><td>+15.46%</td><td>+1.25 pp</td>
-<td>+$266.70</td><td>2</td><td>$894.29</td><td>$2,294.29</td><td>2</td></tr><tr><td>Away 3.50+ · rested visitor</td><td>78</td><td>−$976.00</td><td>-12.51%</td>
-<td>-21.43 pp</td><td>−$865.56</td><td>-10.67%</td><td>-24.88 pp</td>
-<td>+$110.44</td><td>1</td><td>$315.55</td><td>$8,115.55</td><td>31</td></tr><tr><td>Away 3.50+ · rest advantage</td><td>17</td><td>+$110.00</td><td>+6.47%</td>
-<td>-2.44 pp</td><td>+$220.44</td><td>+10.94%</td><td>-3.28 pp</td>
-<td>+$110.44</td><td>1</td><td>$315.55</td><td>$2,015.55</td><td>7</td></tr></tbody></table></div>
-<p>ROI uses settled stakes including hedge stakes where applicable. Extra stake is cumulative. Overlapping strategies are alternatives.</p></section><section id="arb-coverage"><h2>Arbitrage coverage</h2>
+<h2 id="compare">Always-on replay · What did hedging change?</h2>
+<p id="hedge-note">Each strategy uses the same games with and without hedging. The replay includes backfilled bets. Only verified paper hedges count, so <a href="#arb-coverage">monitoring gaps</a> can hide opportunities.</p>
+<div class="box hedge-compare"><table aria-labelledby="compare" aria-describedby="hedge-note hedge-evidence">
+<thead><tr><th scope="col">Strategy</th><th scope="col">Without hedge</th><th scope="col">With hedge</th><th scope="col">Hedge impact</th><th scope="col">Extra stake</th></tr></thead>
+<tbody><tr class="benchmark"><th scope="row">Original combined
+<span>14 games · 2 hedges</span>
+<span>18 recorded · 10 backfilled (4 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$249.57</strong><span>+8.91% ROI</span><span>Benchmark</span></td><td><b>With hedge</b><strong class="up">+$531.33</strong><span>+14.21% ROI</span><span>Benchmark</span></td>
+<td><b>Hedge impact</b><strong class="up">+$281.76</strong><span>+5.30 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$938.22</strong><span>$3,738.22 total</span></td></tr><tr><th scope="row">Core moneyline
+<span>14 games · 2 hedges</span>
+<span>11 recorded · 3 backfilled (2 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$111.00</strong><span>+7.93% ROI</span><span>-0.98 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$392.76</strong><span>+16.80% ROI</span><span>+2.58 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$281.76</strong><span>+8.87 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$938.22</strong><span>$2,338.22 total</span></td></tr><tr><th scope="row">Core spread
+<span>14 games · 0 hedges</span>
+<span>7 recorded · 7 backfilled (2 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$138.57</strong><span>+9.90% ROI</span><span>+0.98 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$138.57</strong><span>+9.90% ROI</span><span>-4.32 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="">$0.00</strong><span>+0.00 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$0.00</strong><span>$1,400.00 total</span></td></tr><tr><th scope="row">Adaptive selector
+<span>92 games · 2 hedges</span>
+<span>34 recorded · 58 backfilled (36 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$85.00</strong><span>-0.92% ROI</span><span>-9.84 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$181.70</strong><span>+1.80% ROI</span><span>-12.41 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$266.70</strong><span>+2.72 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$894.29</strong><span>$10,094.29 total</span></td></tr><tr><th scope="row">Away 1.01 – 2.00
+<span>191 games · 2 hedges</span>
+<span>77 recorded · 114 backfilled (76 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$251.00</strong><span>-1.31% ROI</span><span>-10.23 pp vs original</span></td><td><b>With hedge</b><strong class="neg">−$440.14</strong><span>-2.28% ROI</span><span>-16.50 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="neg">−$189.14</strong><span>-0.97 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$189.14</strong><span>$19,289.14 total</span></td></tr><tr><th scope="row">Away 2.00 – 3.50
+<span>159 games · 1 hedge</span>
+<span>49 recorded · 110 backfilled (79 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$1,117.00</strong><span>+7.03% ROI</span><span>-1.89 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$997.32</strong><span>+6.23% ROI</span><span>-7.99 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="neg">−$119.68</strong><span>-0.80 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$119.68</strong><span>$16,019.68 total</span></td></tr><tr><th scope="row">Away 3.50 – 8.00
+<span>92 games · 2 hedges</span>
+<span>34 recorded · 58 backfilled (36 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$85.00</strong><span>-0.92% ROI</span><span>-9.84 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$181.70</strong><span>+1.80% ROI</span><span>-12.41 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$266.70</strong><span>+2.72 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$894.29</strong><span>$10,094.29 total</span></td></tr><tr><th scope="row">Away 3.50 – 100.00
+<span>101 games · 2 hedges</span>
+<span>36 recorded · 65 backfilled (40 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$985.00</strong><span>-9.75% ROI</span><span>-18.67 pp vs original</span></td><td><b>With hedge</b><strong class="neg">−$718.30</strong><span>-6.53% ROI</span><span>-20.75 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$266.70</strong><span>+3.22 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$894.29</strong><span>$10,994.29 total</span></td></tr><tr><th scope="row">Home 1.01 – 2.00
+<span>270 games · 0 hedges</span>
+<span>102 recorded · 168 backfilled (117 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$3,277.00</strong><span>-12.14% ROI</span><span>-21.05 pp vs original</span></td><td><b>With hedge</b><strong class="neg">−$3,277.00</strong><span>-12.14% ROI</span><span>-26.35 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="">$0.00</strong><span>+0.00 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$0.00</strong><span>$27,000.00 total</span></td></tr><tr><th scope="row">Home 2.00 – 3.50
+<span>127 games · 0 hedges</span>
+<span>49 recorded · 78 backfilled (54 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$3,485.00</strong><span>-27.44% ROI</span><span>-36.35 pp vs original</span></td><td><b>With hedge</b><strong class="neg">−$3,485.00</strong><span>-27.44% ROI</span><span>-41.65 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="">$0.00</strong><span>+0.00 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$0.00</strong><span>$12,700.00 total</span></td></tr><tr><th scope="row">Home 3.50 – 8.00
+<span>51 games · 0 hedges</span>
+<span>13 recorded · 38 backfilled (22 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$304.00</strong><span>+5.96% ROI</span><span>-2.95 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$304.00</strong><span>+5.96% ROI</span><span>-8.25 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="">$0.00</strong><span>+0.00 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$0.00</strong><span>$5,100.00 total</span></td></tr><tr><th scope="row">Home 3.50 – 100.00
+<span>54 games · 0 hedges</span>
+<span>13 recorded · 41 backfilled (24 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$4.00</strong><span>+0.07% ROI</span><span>-8.84 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$4.00</strong><span>+0.07% ROI</span><span>-14.14 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="">$0.00</strong><span>+0.00 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$0.00</strong><span>$5,400.00 total</span></td></tr><tr><th scope="row">Away 3.50+ · home back-to-back
+<span>14 games · 2 hedges</span>
+<span>6 recorded · 8 backfilled (2 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$88.00</strong><span>+6.29% ROI</span><span>-2.63 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$354.70</strong><span>+15.46% ROI</span><span>+1.25 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$266.70</strong><span>+9.17 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$894.29</strong><span>$2,294.29 total</span></td></tr><tr><th scope="row">Away 3.50+ · rested visitor
+<span>78 games · 1 hedge</span>
+<span>28 recorded · 50 backfilled (31 estimated)</span></th>
+<td><b>Without hedge</b><strong class="neg">−$976.00</strong><span>-12.51% ROI</span><span>-21.43 pp vs original</span></td><td><b>With hedge</b><strong class="neg">−$865.56</strong><span>-10.67% ROI</span><span>-24.88 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$110.44</strong><span>+1.85 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$315.55</strong><span>$8,115.55 total</span></td></tr><tr><th scope="row">Away 3.50+ · rest advantage
+<span>17 games · 1 hedge</span>
+<span>5 recorded · 12 backfilled (7 estimated)</span></th>
+<td><b>Without hedge</b><strong class="up">+$110.00</strong><span>+6.47% ROI</span><span>-2.44 pp vs original</span></td><td><b>With hedge</b><strong class="up">+$220.44</strong><span>+10.94% ROI</span><span>-3.28 pp vs original</span></td>
+<td><b>Hedge impact</b><strong class="up">+$110.44</strong><span>+4.47 pp ROI</span></td>
+<td><b>Extra stake</b><strong>$315.55</strong><span>$2,015.55 total</span></td></tr></tbody></table></div>
+<p id="hedge-evidence">Combined counts two paper bets per matched game. Backfills include historical reconstructions, pregame replays and estimated openers. ROI uses all settled stakes, including hedges. Differences are in percentage points (pp) under the same hedging policy as the original. Extra stake is cumulative. See <a href="#bankroll">bankroll</a> for deposits required. Strategies overlap.</p></section><section id="arb-coverage"><h2>Arbitrage coverage</h2>
 <div class="hero"><div><small>Verified games · open and settled</small><strong>8</strong></div>
 <div><small>Paper hedges across portfolios</small><strong>18</strong></div>
 <div><small>Games with unconfirmed candidates</small><strong>9</strong></div></div>
